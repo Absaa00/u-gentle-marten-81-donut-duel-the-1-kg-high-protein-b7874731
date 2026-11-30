@@ -17,6 +17,8 @@ TIPS: (1) Hold oil at 175°C — hotter burns the outside and leaves the inside 
 
 
 def main() -> None:
+    if not 1 <= len(RECIPE) <= 1000:
+        raise ValueError(f"recipe must be 1-1000 chars, got {len(RECIPE)}")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
